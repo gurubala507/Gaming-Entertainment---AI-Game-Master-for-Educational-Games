@@ -1,0 +1,18 @@
+-- Table for storing student performance data for adaptive scaling
+CREATE TABLE user_progress (
+    user_id VARCHAR(50) PRIMARY KEY,
+    grade INT,
+    recent_score NUMERIC,
+    learning_gaps TEXT
+);
+
+-- Table for storing detailed learning outcomes and analytics
+CREATE TABLE learning_analytics (
+    analytic_id SERIAL PRIMARY KEY,
+    user_id VARCHAR(50) REFERENCES user_progress(user_id),
+    scenario_id VARCHAR(100),
+    is_correct BOOLEAN,
+    time_taken INT, -- in milliseconds
+    subject VARCHAR(50),
+    timestamp TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);

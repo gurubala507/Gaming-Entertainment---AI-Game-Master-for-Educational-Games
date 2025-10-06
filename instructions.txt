@@ -1,0 +1,14 @@
+# Navigate to the Python directory
+cd ai_game_master
+pip install -r requirements.txt
+
+# Run the Python service (e.g., using Flask/FastAPI for the endpoint)
+export GEMINI_API_KEY='YOUR_API_KEY'
+python game_master_service.py # (Assuming a basic HTTP server wrapper)
+
+# Navigate to the Node.js directory
+cd backend
+npm install
+
+# Run the Node.js service
+node server.js
